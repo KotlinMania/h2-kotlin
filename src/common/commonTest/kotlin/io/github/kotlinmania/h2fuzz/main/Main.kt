@@ -31,7 +31,7 @@ public open class MockIo(
 ) : AsyncRead,
     AsyncWrite {
     public open fun nextByte(): UByte? =
-        when (val matchVal = this.input.first()) {
+        when (val matchVal = this.input.firstOrNull()) {
             null -> {
                 null
             }
