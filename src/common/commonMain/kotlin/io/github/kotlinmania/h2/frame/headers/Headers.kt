@@ -32,7 +32,7 @@ import io.github.kotlinmania.http.method.Method
 import io.github.kotlinmania.http.request.Request
 import io.github.kotlinmania.http.status.StatusCode
 import io.github.kotlinmania.http.uri.Uri
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.io.cursor.Cursor
 import io.github.kotlinmania.rustlang.core.mem.FieldSpec
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
@@ -136,7 +136,7 @@ public open class Headers(
     public open fun head(): Head = Head.new(Kind.Headers, UByte.from(this.flags), this.streamId)
 
     public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> {
-        val builder = debugStructNew(f, "Headers")
+        val builder = DebugStruct(f, "Headers")
         builder.field("stream_id", this.streamId).field("flags", this.flags)
         when (val matchVal = this.headerBlock.pseudo.protocol) {
             null -> {}
@@ -370,7 +370,7 @@ public open class PushPromise(
 
     public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         run {
-            debugStructNew(f, "PushPromise")
+            DebugStruct(f, "PushPromise")
                 .field("stream_id", this.streamId)
                 .field("promised_id", this.promisedId)
                 .field("flags", this.flags)
@@ -713,7 +713,7 @@ public open class Iter internal constructor(
             }
         }
         this.pseudo = null
-        return this.fields.next()?.let({ (name, value) -> Field(name = name, value = value) })
+        return this.fields.next()?.let({ (name, value) -> Header.Field(name = name, value = value) })
     }
 
     public companion object {

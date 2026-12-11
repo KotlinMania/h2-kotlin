@@ -43,7 +43,7 @@ import io.github.kotlinmania.http.uri.Uri
 import io.github.kotlinmania.http.version.Version
 import io.github.kotlinmania.rustlang.core.clone.clone
 import io.github.kotlinmania.rustlang.core.cmp.max
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.fmt.fmt
 import io.github.kotlinmania.rustlang.core.future.future.Future
 import io.github.kotlinmania.rustlang.core.mem.ReprKind
@@ -406,7 +406,7 @@ public open class SendRequest<B : Buf> internal constructor(
 
     public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         run {
-            debugStructNew(fmt, "SendRequest").finish()
+            DebugStruct(fmt, "SendRequest").finish()
             Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
         }
 

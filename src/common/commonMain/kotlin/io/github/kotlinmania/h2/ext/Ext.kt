@@ -2,9 +2,9 @@
 package io.github.kotlinmania.h2.ext
 
 import io.github.kotlinmania.bytes.bytes.Bytes
+import io.github.kotlinmania.h2.frame.Error
 import io.github.kotlinmania.h2.hpack.header.BytesStr
 import io.github.kotlinmania.rustlang.core.convert.AsRef
-import io.github.kotlinmania.rustlang.core.fmt.Error
 import io.github.kotlinmania.rustlang.core.fmt.fmt
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.str.error.Utf8Error
@@ -38,7 +38,7 @@ public open class Protocol(
 
     public override fun asRef(): List<UByte> = this.value.asRef()
 
-    public open fun fmt(f: StringBuilder): Result<Unit, Error> = this.value.fmt(f)
+    public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = this.value.fmt(f)
 
     public companion object {
         /**

@@ -38,7 +38,7 @@ public fun encode(src: List<UByte>, dst: BytesMut) {
         bitsLen += padding1
         while (bitsLen != 0) {
             bitsLen -= 8
-            dst.putU8((bits shr bitsLen.toInt()).toUByte())
+            dst.putU8((bits shr bitsLen).toUByte())
         }
     }
 }

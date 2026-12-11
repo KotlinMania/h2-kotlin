@@ -674,7 +674,7 @@ internal fun <B : Buf> decodeInt(buf: B, prefixSize: UByte): Result<Int, Decoder
     while (buf.hasRemaining()) {
         val b = buf.getU8()
         bytes += 1
-        ret += ((b and VARINT_MASK).toInt()) shl shift.toInt()
+        ret += ((b and VARINT_MASK).toInt()) shl shift
         shift += 7
         if (b and VARINT_FLAG == 0u.toUByte()) {
             return Result.Ok<Int, DecoderError>(ret)

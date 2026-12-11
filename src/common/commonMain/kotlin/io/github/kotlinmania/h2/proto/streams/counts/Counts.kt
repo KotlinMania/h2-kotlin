@@ -17,6 +17,7 @@ import io.github.kotlinmania.rustlang.core.mem.StructTypeLayout
 import io.github.kotlinmania.rustlang.core.num.checkedAdd
 import io.github.kotlinmania.rustlang.core.num.saturatingSub
 import io.github.kotlinmania.rustlang.core.result.Result
+import io.github.kotlinmania.rustlang.std.thread.functions.panicking
 import io.github.kotlinmania.tracing.trace
 
 public open class Budget(
@@ -395,7 +396,7 @@ public open class Counts(
     }
 
     public open fun drop() {
-        if (!Thread.panicking()) {
+        if (!panicking()) {
             check(!this.hasStreams())
         }
     }

@@ -49,7 +49,7 @@ import io.github.kotlinmania.http.response.Response
 import io.github.kotlinmania.http.status.StatusCode
 import io.github.kotlinmania.rustlang.alloc.io.error.new
 import io.github.kotlinmania.rustlang.core.clone.clone
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.io.error.ErrorKind
 import io.github.kotlinmania.rustlang.core.marker.PhantomData
 import io.github.kotlinmania.rustlang.core.result.Result
@@ -601,7 +601,7 @@ public open class OpaqueStreamRef internal constructor(
                     val me = matchVal.okValue()
                     val stream = me.store[this.key]
                     run {
-                        debugStructNew(fmt, "OpaqueStreamRef")
+                        DebugStruct(fmt, "OpaqueStreamRef")
                             .field("stream_id", stream.id)
                             .field("ref_count", stream.refCount)
                             .finish()
@@ -609,11 +609,11 @@ public open class OpaqueStreamRef internal constructor(
                     }
                 }
                 matchVal is Result.Err && matchVal.errValue() is TryLockError.Poisoned -> run {
-                    debugStructNew(fmt, "OpaqueStreamRef").field("inner", "<Poisoned>").finish()
+                    DebugStruct(fmt, "OpaqueStreamRef").field("inner", "<Poisoned>").finish()
                     Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
                 }
                 matchVal is Result.Err && matchVal.errValue() == WouldBlock -> run {
-                    debugStructNew(fmt, "OpaqueStreamRef").field("inner", "<Locked>").finish()
+                    DebugStruct(fmt, "OpaqueStreamRef").field("inner", "<Locked>").finish()
                     Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
                 }
                 else -> error("unreachable")
@@ -772,8 +772,7 @@ public open class Inner(
             actions.resetOnRecvStreamErrDeferred(sendBuffer, stream2, counts, res)
         })) {
             is Result.Ok<*, *> -> tryResult.okValue()
-            is Result.Err<*, *> -> return Result.Err<RecvOutcome, Error>((tryResult.errValue() as Error))
-            else -> error("Unexpected Result variant: $tryResult")
+            is Result.Err<*, *> -> return Result.Err<RecvOutcome, Error>(tryResult.errValue())
         }
         return Result.Ok<RecvOutcome, Error>(RecvOutcome.Processed)
     }
@@ -1032,7 +1031,7 @@ public open class Inner(
                     var sendBuffer1 = sendBuffer.inner.lock()
                     actions.resetOnRecvStreamErr(sendBuffer1.deref(), stream2, counts, streamValid).map({ null })
                 } }
-            }); when (tryResult) { is Result.Ok<*, *> -> tryResult.okValue(); is Result.Err<*, *> -> return Result.Err<RecvOutcome, Error>((tryResult.errValue() as Error)); else -> error("Unexpected Result variant: $tryResult") } }
+            }); when (tryResult) { is Result.Ok<*, *> -> tryResult.okValue(); is Result.Err<*, *> -> return Result.Err<RecvOutcome, Error>(tryResult.errValue()) } }
         }
         // If we're successful, push the headers and stream...
         if (childKey != null) {
@@ -1074,11 +1073,11 @@ public open class Inner(
         //
         // Note: It would probably be better to interleave updates w/ data
         // frames.
-        if (when (val tryResult = this.actions.recv.bufferPending(this.store, this.counts, dst)) { is Result.Ok<*, *> -> tryResult.okValue(); is Result.Err<*, *> -> return Result.Err<BufferStatus, io.github.kotlinmania.rustlang.core.io.error.Error>(io.github.kotlinmania.rustlang.core.io.error.Error.from(tryResult.errValue())) } == BufferStatus.CodecFull) {
+        if (when (val tryResult = this.actions.recv.bufferPending(this.store, this.counts, dst)) { is Result.Ok<*, *> -> tryResult.okValue(); is Result.Err<*, *> -> return Result.Err<BufferStatus, io.github.kotlinmania.rustlang.core.io.error.Error>(tryResult.errValue()) } == BufferStatus.CodecFull) {
             return Result.Ok<BufferStatus, io.github.kotlinmania.rustlang.core.io.error.Error>(BufferStatus.CodecFull)
         }
         // Send any other pending frames
-        if (when (val tryResult = this.actions.send.bufferPending(sendBuffer2, this.store, this.counts, dst)) { is Result.Ok<*, *> -> tryResult.okValue(); is Result.Err<*, *> -> return Result.Err<BufferStatus, io.github.kotlinmania.rustlang.core.io.error.Error>(io.github.kotlinmania.rustlang.core.io.error.Error.from(tryResult.errValue())) } == BufferStatus.CodecFull) {
+        if (when (val tryResult = this.actions.send.bufferPending(sendBuffer2, this.store, this.counts, dst)) { is Result.Ok<*, *> -> tryResult.okValue(); is Result.Err<*, *> -> return Result.Err<BufferStatus, io.github.kotlinmania.rustlang.core.io.error.Error>(tryResult.errValue()) } == BufferStatus.CodecFull) {
             return Result.Ok<BufferStatus, io.github.kotlinmania.rustlang.core.io.error.Error>(BufferStatus.CodecFull)
         }
         return Result.Ok<BufferStatus, io.github.kotlinmania.rustlang.core.io.error.Error>(BufferStatus.Complete)

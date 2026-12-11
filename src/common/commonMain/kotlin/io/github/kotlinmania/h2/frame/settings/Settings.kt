@@ -10,7 +10,7 @@ import io.github.kotlinmania.h2.frame.head.Head
 import io.github.kotlinmania.h2.frame.head.Kind
 import io.github.kotlinmania.h2.frame.streamid.StreamId
 import io.github.kotlinmania.h2.frame.util.debugFlags
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.mem.FieldSpec
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
 import io.github.kotlinmania.rustlang.core.mem.ReprKind
@@ -181,7 +181,7 @@ public open class Settings(
     }
 
     public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> {
-        val builder = debugStructNew(f, "Settings")
+        val builder = DebugStruct(f, "Settings")
         builder.field("flags", this.flags)
         this.forEach({ setting -> when (setting) {
             is Setting.EnablePush -> {

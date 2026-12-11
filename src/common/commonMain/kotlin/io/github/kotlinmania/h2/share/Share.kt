@@ -15,7 +15,7 @@ import io.github.kotlinmania.h2.proto.streams.streams.OpaqueStreamRef
 import io.github.kotlinmania.h2.proto.streams.streams.StreamRef
 import io.github.kotlinmania.h2.proto.streams.streams.sendData
 import io.github.kotlinmania.http.header.map.HeaderMap
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.mem.FieldSpec
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
 import io.github.kotlinmania.rustlang.core.mem.ReprKind
@@ -297,7 +297,7 @@ public open class RecvStream(
 
     public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         run {
-            debugStructNew(fmt, "RecvStream").field("inner", this.inner).finish()
+            DebugStruct(fmt, "RecvStream").field("inner", this.inner).finish()
             Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
         }
 
@@ -478,7 +478,7 @@ public open class PingPong(
 
     public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         run {
-            debugStructNew(fmt, "PingPong").finish()
+            DebugStruct(fmt, "PingPong").finish()
             Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
         }
 
@@ -497,7 +497,7 @@ public open class Ping(
 ) {
     public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         run {
-            debugStructNew(fmt, "Ping").finish()
+            DebugStruct(fmt, "Ping").finish()
             Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
         }
 
@@ -548,7 +548,7 @@ public open class Pong(
     // ===== impl Pong =====
     public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         run {
-            debugStructNew(fmt, "Pong").finish()
+            DebugStruct(fmt, "Pong").finish()
             Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
         }
 

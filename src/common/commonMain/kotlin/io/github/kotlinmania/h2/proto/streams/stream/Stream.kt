@@ -14,8 +14,8 @@ import io.github.kotlinmania.h2.proto.streams.store.Queue
 import io.github.kotlinmania.h2.proto.streams.store.Store
 import io.github.kotlinmania.h2.share.StreamId
 import io.github.kotlinmania.rustlang.core.clone.clone
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.fmt.Error
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
 import io.github.kotlinmania.rustlang.core.mem.ReprKind
 import io.github.kotlinmania.rustlang.core.mem.StructLayout
 import io.github.kotlinmania.rustlang.core.mem.StructTypeLayout
@@ -382,7 +382,7 @@ public open class Stream internal constructor(
 
     public open fun fmt(f: StringBuilder): Result<Unit, Error> =
         run {
-            debugStructNew(f, "Stream")
+            DebugStruct(f, "Stream")
                 .field("id", this.id)
                 .field("state", this.state)
                 .field("is_counted", this.isCounted)
