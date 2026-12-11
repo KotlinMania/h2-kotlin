@@ -1,0 +1,23 @@
+{
+  "type": "port",
+  "name": "h2-kotlin",
+  "source": {
+    "path": "tmp/h2-0.4.21/src",
+    "lang": "rust"
+  },
+  "target": {
+    "path": "src/common/commonMain/kotlin/io/github/kotlinmania/h2",
+    "lang": "kotlin"
+  },
+  "checks": {
+    "deep": true,
+    "missing": true,
+    "todos": true,
+    "lint": true
+  },
+  "reexport_modules": [
+    "lib",
+    "lib.rs",
+    "h2/src/lib.rs"
+  ]
+}

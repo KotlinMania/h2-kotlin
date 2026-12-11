@@ -1,0 +1,7 @@
+h2-kotlin
+
+This Kotlin Multiplatform port takes the upstream Rust crate files from:
+  https://github.com/hyperium/h2
+
+Upstream files mirrored here:
+  LICENSE - copied unchanged from the upstream h2 0.4.21 crate.
