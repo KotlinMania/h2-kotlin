@@ -1,0 +1,135 @@
+// port-lint: source frame/ping.rs
+@file:OptIn(ExperimentalUnsignedTypes::class)
+
+package io.github.kotlinmania.h2.frame.ping
+
+import io.github.kotlinmania.bytes.buf.bufmut.BufMut
+import io.github.kotlinmania.h2.frame.Error
+import io.github.kotlinmania.h2.frame.Frame
+import io.github.kotlinmania.h2.frame.head.Head
+import io.github.kotlinmania.h2.frame.head.Kind
+import io.github.kotlinmania.h2.frame.streamid.StreamId
+import io.github.kotlinmania.rustlang.core.mem.FieldSpec
+import io.github.kotlinmania.rustlang.core.mem.PrimitiveArrayLayouts
+import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
+import io.github.kotlinmania.rustlang.core.mem.ReprKind
+import io.github.kotlinmania.rustlang.core.mem.StructLayout
+import io.github.kotlinmania.rustlang.core.mem.StructTypeLayout
+import io.github.kotlinmania.rustlang.core.result.Result
+import io.github.kotlinmania.rustlang.core.slice.copyFromSlice
+import io.github.kotlinmania.tracing.trace
+
+public val ACK_FLAG: UByte = 0x1u.toUByte()
+
+public typealias Payload = UByteArray
+
+public open class Ping(
+    public var ack: Boolean,
+    internal var payload: Payload,
+) {
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Ping) return false
+        if (this.ack != other.ack) return false
+        if (!this.payload.contentEquals(other.payload)) return false
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = this.ack.hashCode()
+        result = 31 * result + this.payload.contentHashCode()
+        return result
+    }
+
+    override fun toString(): String = "Ping(ack=$ack, payload=$payload)"
+
+    public open fun isAck(): Boolean = this.ack
+
+    public open fun payload(): Payload = this.payload
+
+    public open fun intoPayload(): Payload = this.payload
+
+    public open fun <B : BufMut> encode(dst: B) {
+        val sz = this.payload.size
+        trace("encoding PING; ack={} len={}", this.ack, sz)
+        val flags =
+            if (this.ack) {
+                ACK_FLAG
+            } else {
+                0
+            }
+        val head = Head.new(Kind.Ping, flags, StreamId.zero())
+        head.encode(sz, dst)
+        dst.putSlice(this.payload)
+    }
+
+    public companion object {
+        public val TYPE_LAYOUT: StructTypeLayout<Ping> =
+            StructTypeLayout(
+                StructLayout.compute(
+                    name = "Ping",
+                    fields = listOf(
+                        FieldSpec("ack", 1L, 1L),
+                        FieldSpec("payload", 8L, 1L),
+                    ),
+                    repr = ReprKind.RUST,
+                ),
+                { addr ->
+                    Ping(
+                        (PrimitiveLayouts.BOOL).readNative(addr),
+                        (PrimitiveArrayLayouts.uByteArray(8)).readNative(addr + 1L),
+                    )
+                },
+                { addr, value ->
+                    (PrimitiveLayouts.BOOL).writeNative(addr, value.ack)
+                    (PrimitiveArrayLayouts.uByteArray(8)).writeNative(addr + 1L, value.payload)
+                },
+            )
+
+        public fun typeLayout(): StructTypeLayout<Ping> = TYPE_LAYOUT
+
+        public val SHUTDOWN: Payload = SHUTDOWN_PAYLOAD
+
+        public val USER: Payload = USER_PAYLOAD
+
+        public fun new(payload: Payload): Ping = Ping(ack = false, payload = payload)
+
+        public fun pong(payload: Payload): Ping = Ping(ack = true, payload = payload)
+
+        /**
+         * Builds a `Ping` frame from a raw frame.
+         */
+        public fun load(head: Head, bytes: List<UByte>): Result<Ping, Error> {
+            check(head.kind() == Kind.Ping)
+            // PING frames are not associated with any individual stream. If a PING
+            // frame is received with a stream identifier field value other than
+            // 0x0, the recipient MUST respond with a connection error
+            // (Section 5.4.1) of type PROTOCOL_ERROR.
+            if (!head.streamId().isZero()) {
+                return Result.Err<Ping, Error>(Error.InvalidStreamId)
+            }
+            // In addition to the frame header, PING frames MUST contain 8 octets of opaque
+            // data in the payload.
+            if (bytes.size != 8) {
+                return Result.Err<Ping, Error>(Error.BadFrameSize)
+            }
+            var payload = UByteArray(8) { 0u.toUByte() }
+            payload.copyFromSlice(bytes)
+            // The PING frame defines the following flags:
+            //
+            // ACK (0x1): When set, bit 0 indicates that this PING frame is a PING
+            // response. An endpoint MUST set this flag in PING responses. An
+            // endpoint MUST NOT respond to PING frames containing this flag.
+            val ack = head.flag() and ACK_FLAG != 0u.toUByte()
+            return Result.Ok<Ping, Error>(Ping(ack = ack, payload = payload))
+        }
+    }
+}
+
+// This was just 8 randomly generated bytes. We use something besides just
+// zeroes to distinguish this specific PING from any other.
+public val SHUTDOWN_PAYLOAD: Payload = ubyteArrayOf(0x0bu.toUByte(), 0x7bu.toUByte(), 0xa2u.toUByte(), 0xf0u.toUByte(), 0x8bu.toUByte(), 0x9bu.toUByte(), 0xfeu.toUByte(), 0x54u.toUByte())
+
+public val USER_PAYLOAD: Payload = ubyteArrayOf(0x3bu.toUByte(), 0x7cu.toUByte(), 0xdbu.toUByte(), 0x7au.toUByte(), 0x0bu.toUByte(), 0x87u.toUByte(), 0x16u.toUByte(), 0xb4u.toUByte())
+
+public fun <T> fromFrameT(src: Ping): Frame<T> = Frame.Ping(src)

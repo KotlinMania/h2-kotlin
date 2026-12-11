@@ -13,6 +13,15 @@ kotlinxBenchmark = "0.5.0"
 androidxTestRunner = "1.7.0"
 
 rustLang = "0.3.5"
+bytes = "0.2.5"
+http = "0.3.1"
+indexmap = "0.1.6"
+tokio = "0.1.2"
+tokioUtil = "0.1.1"
+tracing = "0.1.1"
+envLogger = "0.1.1"
+rand = "0.2.1"
+serdeJson = "0.2.1"
 
 [plugins]
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidKmp" }
@@ -35,11 +44,27 @@ kotlinx-benchmark-runtime = { module = "org.jetbrains.kotlinx:kotlinx-benchmark-
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 
 rust-lang-kotlin = { module = "io.github.kotlinmania:rust-lang-kotlin", version.ref = "rustLang" }
+bytes-kotlin = { module = "io.github.kotlinmania:bytes-kotlin", version.ref = "bytes" }
+http-kotlin = { module = "io.github.kotlinmania:http-kotlin", version.ref = "http" }
+indexmap-kotlin = { module = "io.github.kotlinmania:indexmap-kotlin", version.ref = "indexmap" }
+tokio-kotlin = { module = "io.github.kotlinmania:tokio-kotlin", version.ref = "tokio" }
+tokio-util-kotlin = { module = "io.github.kotlinmania:tokio-util-kotlin", version.ref = "tokioUtil" }
+tracing-kotlin = { module = "io.github.kotlinmania:tracing-kotlin", version.ref = "tracing" }
+env-logger-kotlin = { module = "io.github.kotlinmania:env-logger-kotlin", version.ref = "envLogger" }
+rand-kotlin = { module = "io.github.kotlinmania:rand-kotlin", version.ref = "rand" }
+serde-json-kotlin = { module = "io.github.kotlinmania:serde-json-kotlin", version.ref = "serdeJson" }
 
 [bundles]
 h2-commonMain = [
   "kotlinx-coroutines-core",
   "collections-immutable",
+  "bytes-kotlin",
+  "http-kotlin",
+  "indexmap-kotlin",
+  "rust-lang-kotlin",
+  "tokio-kotlin",
+  "tokio-util-kotlin",
+  "tracing-kotlin",
 ]
 rust-lang-commonMain = [
   "rust-lang-kotlin",
