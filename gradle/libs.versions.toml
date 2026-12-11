@@ -22,6 +22,9 @@ tracing = "0.1.1"
 envLogger = "0.1.1"
 rand = "0.2.1"
 serdeJson = "0.2.1"
+futures = "0.3.0"
+tokioTest = "0.1.2-generated-tests-20261104"
+tracingSubscriber = "0.1.1"
 
 [plugins]
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidKmp" }
@@ -53,6 +56,9 @@ tracing-kotlin = { module = "io.github.kotlinmania:tracing-kotlin", version.ref 
 env-logger-kotlin = { module = "io.github.kotlinmania:env-logger-kotlin", version.ref = "envLogger" }
 rand-kotlin = { module = "io.github.kotlinmania:rand-kotlin", version.ref = "rand" }
 serde-json-kotlin = { module = "io.github.kotlinmania:serde-json-kotlin", version.ref = "serdeJson" }
+futures-kotlin = { module = "io.github.kotlinmania:futures-kotlin", version.ref = "futures" }
+tokio-test-kotlin = { module = "io.github.kotlinmania:tokio-test-kotlin", version.ref = "tokioTest" }
+tracing-subscriber-kotlin = { module = "io.github.kotlinmania:tracing-subscriber-kotlin", version.ref = "tracingSubscriber" }
 
 [bundles]
 h2-commonMain = [

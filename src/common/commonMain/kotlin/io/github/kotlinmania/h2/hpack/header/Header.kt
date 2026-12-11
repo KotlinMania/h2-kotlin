@@ -109,12 +109,12 @@ public sealed class Name {
                 val (name) = this
                 name.asRef()
             }
-            Name.Authority -> ":authority".encodeToByteArray()
-            Name.Method -> ":method".encodeToByteArray()
-            Name.Scheme -> ":scheme".encodeToByteArray()
-            Name.Path -> ":path".encodeToByteArray()
-            Name.Protocol -> ":protocol".encodeToByteArray()
-            Name.Status -> ":status".encodeToByteArray()
+            Name.Authority -> ":authority".encodeToByteArray().map { it.toUByte() }
+            Name.Method -> ":method".encodeToByteArray().map { it.toUByte() }
+            Name.Scheme -> ":scheme".encodeToByteArray().map { it.toUByte() }
+            Name.Path -> ":path".encodeToByteArray().map { it.toUByte() }
+            Name.Protocol -> ":protocol".encodeToByteArray().map { it.toUByte() }
+            Name.Status -> ":status".encodeToByteArray().map { it.toUByte() }
         }
 }
 
@@ -179,7 +179,7 @@ public fun Header<HeaderName?>.reify(): Result<Header<HeaderName>, HeaderValue> 
         this is Header.Field && (this as Header.Field<HeaderName?>).name != null -> {
             val n = this.name!!
             val value = this.value
-            Field(name = n, value = value)
+            Header.Field(name = n, value = value)
         }
         this is Header.Field && (this as Header.Field<HeaderName?>).name == null -> {
             val value1 = this.value

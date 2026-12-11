@@ -1,8 +1,8 @@
 // port-lint: source frame/reason.rs
 package io.github.kotlinmania.h2.frame.reason
 
+import io.github.kotlinmania.rustlang.core.fmt.DebugTuple
 import io.github.kotlinmania.rustlang.core.fmt.Error
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugTupleNew
 import io.github.kotlinmania.rustlang.core.mem.FieldSpec
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
 import io.github.kotlinmania.rustlang.core.mem.ReprKind
@@ -91,7 +91,7 @@ public open class Reason(
                 else -> {
                     val other = matchVal
                     return run {
-                        debugTupleNew(f, "Reason").field(Hex(other)).finish()
+                        DebugTuple(f, "Reason").field(Hex(other)).finish()
                         Result.Ok<Unit, Error>(Unit)
                     }
                 }

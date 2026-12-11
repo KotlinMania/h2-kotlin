@@ -9,7 +9,7 @@ import io.github.kotlinmania.h2.frame.head.Head
 import io.github.kotlinmania.h2.frame.head.Kind
 import io.github.kotlinmania.h2.frame.reason.Reason
 import io.github.kotlinmania.h2.frame.streamid.StreamId
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.ops.range.Bound
 import io.github.kotlinmania.rustlang.core.ops.range.RangeBounds
 import io.github.kotlinmania.rustlang.core.result.Result
@@ -57,7 +57,7 @@ public open class GoAway(
     }
 
     public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> {
-        val builder = debugStructNew(f, "GoAway")
+        val builder = DebugStruct(f, "GoAway")
         builder.field("error_code", this.errorCode)
         builder.field("last_stream_id", this.lastStreamId)
         if (!this.debugData.isEmpty()) {

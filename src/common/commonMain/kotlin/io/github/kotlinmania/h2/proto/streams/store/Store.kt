@@ -5,7 +5,7 @@ import io.github.kotlinmania.h2.proto.streams.stream.Stream
 import io.github.kotlinmania.h2.share.StreamId
 import io.github.kotlinmania.indexmap.IndexMap
 import io.github.kotlinmania.rustlang.core.convert.Infallible
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.fmt.fmt
 import io.github.kotlinmania.rustlang.core.marker.PhantomData
 import io.github.kotlinmania.rustlang.core.mem.FieldSpec
@@ -259,7 +259,7 @@ public open class Queue<N>(
 ) {
     public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         run {
-            debugStructNew(f, "Queue").field("indices", this.indices).finish()
+            DebugStruct(f, "Queue").field("indices", this.indices).finish()
             Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
         }
 

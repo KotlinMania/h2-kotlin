@@ -12,7 +12,7 @@ import io.github.kotlinmania.h2.frame.streamid.StreamId
 import io.github.kotlinmania.h2.frame.util.debugFlags
 import io.github.kotlinmania.h2.frame.util.stripPadding
 import io.github.kotlinmania.h2.proto.streams.prioritize.remaining
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.mem.FieldSpec
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
 import io.github.kotlinmania.rustlang.core.mem.ReprKind
@@ -113,7 +113,7 @@ public open class Data<T>(
     public open fun <U> map(f: (T) -> U): Data<U> = Data(streamId = this.streamId, data = f(this.data), flags = this.flags, padLen = this.padLen)
 
     public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> {
-        val f = debugStructNew(fmt, "Data")
+        val f = DebugStruct(fmt, "Data")
         f.field("stream_id", this.streamId)
         if (!this.flags.isEmpty()) {
             f.field("flags", this.flags)

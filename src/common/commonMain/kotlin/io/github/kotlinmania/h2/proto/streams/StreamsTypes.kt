@@ -1,6 +1,6 @@
 package io.github.kotlinmania.h2.proto.streams
 
-import io.github.kotlinmania.rustlang.core.fmt.builders.DebugStruct
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 
 public sealed class BufferStatus {
     public data object Complete : BufferStatus()
